@@ -33,6 +33,8 @@ flowchart LR
 - Bia **searches and writes files**. She does not email landlords or send applications. Jobbsie (or the operator) sends anything that leaves the machine.
 - Ælfwyn runs **ready-made** Blender scripts. She does not invent a whole production stack in one shot.
 - Pip never uses cloud models. If a job needs the internet, she stops.
+- Sync and updates: via your personal communication channel
+- Grok counterparts: each Hermes agent posts a short handover so its Grok sister-bot stays aligned
 
 Redacted example: [`docs/examples/handoff-transcript.md`](examples/handoff-transcript.md). JSON repair example: [`docs/examples/json-repair.md`](examples/json-repair.md).
 

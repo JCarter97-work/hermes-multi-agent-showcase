@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Doc polish: soul-snippet link, JSON-repair example, tighter builder note
+- Architecture: add sync via personal channel and Grok sister-bot context alignment
 
 ## 0.1.0
 

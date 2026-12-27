@@ -9,7 +9,7 @@ A template of a **six-agent Hermes** desk. **Grok is the high-reasoning engine**
 
 This is a template of a live install. Secrets, personal files, and out-of-scope agents are not in this repo. Live `SOUL.md`, skills, memory, and personal notes stay on the machine and are created locally by the operator.
 
-**Why this matters:** most agents die on a 429. This desk keeps going. Hard jobs (planning, Blender JSON repair, multi-step job work) are routed to **Grok on purpose**, not only when Gemini fails.
+**Why this matters:** most agents die on a 429. This desk keeps going. Hard jobs (planning, Blender JSON repair, multi-step job work) are routed to **Grok on purpose**, not only when Gemini fails. All updates sync through your personal communication channel to keep all agents (and their Grok sister-bot counterparts) aligned in real-time.
 
 ## Builder Note: Why Grok Anchor-Routing?
 
