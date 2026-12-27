@@ -1,14 +1,10 @@
-# Security
+# Security Policy
 
-This repo is a **template**. It must stay free of secrets.
+## Secrets Scanning
+We use `scripts/doctor.py` to perform pre-commit secret scanning. It enforces:
+- .env exclusion in .gitignore
+- No committed API keys
+- Automated secret-string pattern matching
 
-Never commit:
-
-- `.env` or any file with real keys
-- `auth.json` or OAuth tokens
-- live profile `config.yaml` copied from a machine
-- chat logs, calendars, addresses, IDs
-
-`templates/env.example` lists names only. Values stay empty.
-
-If you fork this, run a search for `AIza`, `sk-`, `xai-`, `Bearer` before you push.
+## Responsible Disclosure
+If you find a security issue or a secret leak in this repository, please reach out via GitHub issues or directly to the repository owner.

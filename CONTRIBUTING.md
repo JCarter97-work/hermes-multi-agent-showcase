@@ -1,3 +1,7 @@
+# Why this template exists
+
+This repository is a methodology template for a six-agent Hermes desk. It focuses on local-first resilience, Grok-as-reasoning-anchor, and routing fallbacks to keep complex agents online when APIs hit capacity.
+
 # Contributing
 
 This is a template, not a live desk dump.
