@@ -5,6 +5,7 @@
 - Doc polish: soul-snippet link, JSON-repair example, tighter builder note
 - Architecture: add sync via personal channel and Grok sister-bot context alignment
 - docs: add cost-optimization note to models-and-fallbacks
+- README: reasoner vs router table, sister-bot sync log, secrets callout
 
 ## 0.1.0
 

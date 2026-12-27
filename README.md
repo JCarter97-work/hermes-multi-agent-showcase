@@ -68,6 +68,15 @@ Lindisfarne 793 still from the Caerleon Chronicles map kit (`docs/caerleon-blend
 
 Each bot still has a chain: Gemini (spread ids) → Grok via xAI OAuth → local Qwen. Retries stay at 1 so a 429 **switches**. See `docs/models-and-fallbacks.md`.
 
+### Reasoner vs router
+
+| | Gemini Flash / Lite | Grok 4.6 / 4.7 |
+| --- | --- | --- |
+| Job | Volume: chat, titles, compression | Reasoning: tools, schema repair, planning |
+| When | Cheap daily, until quota | On purpose for hard turns, and after 429 |
+| Context | Fresh each cheap turn | Same transcript kept across the switch |
+| Cost | Low until the daily cap | Spend it where it earns |
+
 ## Grok in action: JSON Repair
 Reviewers often ask how these agents handle messy tool outputs.
 
@@ -97,6 +106,17 @@ switch: xai-oauth grok-4.7
 grok:   [completed successfully, kept prior context]
 ```
 
+## Sister-bot sync (channel handshake)
+
+```text
+jobbsie  → channel: task=tracker-check status=ok stale_rows=1 send=no
+grok-jobbsie: scratchpad updated. next Grok turn already has that row.
+wren     → channel: wiring ok. no email.
+grok-wren: aligned. wait for operator.
+```
+
+See `docs/architecture.md` (Sister-Bot Alignment).
+
 ## What this repo contains
 
 - `templates/config.yaml` — routing template (no keys)
@@ -116,6 +136,9 @@ grok:   [completed successfully, kept prior context]
 - Any other Hermes bots
 - Live Comfy graphs, real-person stills, or model weights
 - Personal notes, calendars, addresses, IDs, chat logs
+
+> [!IMPORTANT]
+> Keys stay in each profile `.env`. `scripts/doctor.py` scans the tree for secret-like strings before you push. Never commit `auth.json` or live `config.yaml`. See `SECURITY.md`.
 
 ## Requirements (to run a similar desk)
 
