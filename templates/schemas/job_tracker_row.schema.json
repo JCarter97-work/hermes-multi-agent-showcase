@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Job tracker row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["role", "employer", "status", "source_url"],
+  "properties": {
+    "role": { "type": "string", "minLength": 2 },
+    "employer": { "type": "string", "minLength": 2 },
+    "status": {
+      "enum": ["watch", "draft", "applied", "wait", "interview", "closed"]
+    },
+    "source_url": { "type": "string", "format": "uri" },
+    "salary_note": { "type": "string" },
+    "next_action": { "type": "string" }
+  }
+}

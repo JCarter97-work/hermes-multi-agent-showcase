@@ -1,0 +1,19 @@
+PYTHON ?= python
+
+.PHONY: doctor setup-dry setup sim-429 test
+
+doctor:
+	$(PYTHON) scripts/doctor.py --offline --check-profiles
+
+setup-dry:
+	$(PYTHON) scripts/setup.py --dry-run
+
+setup:
+	$(PYTHON) scripts/setup.py
+
+sim-429:
+	$(PYTHON) scripts/simulate_429.py --fail 1 --port 8765
+
+test:
+	$(PYTHON) -m pytest -v
+

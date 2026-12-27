@@ -1,0 +1,10 @@
+# Copy next to ComfyUI's extra_model_paths.yaml.example and rename.
+# Paths are examples. No keys.
+
+h3:
+    base_path: D:\H3_Models
+    is_default: true
+    diffusion_models: diffusion_models
+    text_encoders: text_encoders
+    vae: vae
+    loras: loras

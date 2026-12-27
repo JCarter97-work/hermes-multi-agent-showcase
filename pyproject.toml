@@ -1,0 +1,14 @@
+[project]
+name = "hermes-multi-agent-showcase"
+version = "0.1.0"
+description = "Hermes multi-agent desk with Grok-forward routing."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyyaml>=6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Runtime scripts use the Python 3.10+ stdlib only. pytest/PyYAML are CI/dev.

@@ -1,0 +1,19 @@
+# Contributing
+
+This is a template, not a live desk dump.
+
+1. Do not commit `.env`, `auth.json`, keys, or live `config.yaml`.
+2. Run `make doctor` and `make test` (or `python scripts/doctor.py --offline` and `python -m pytest -v`) before a PR.
+3. Keep the public agent list to Wren, Jobbsie, Bia, Ælfwyn, Pip, and Comfy.
+4. Prefer small PRs: docs, scripts, or templates.
+
+See `SECURITY.md`.
+
+## Ideas welcome
+
+Low-effort PRs that help:
+
+- Extra public role cards under `agents/` (same shape as Wren / Comfy)
+- More JSON schemas under `templates/schemas/`
+- Local-model notes (Qwen context size, other llama.cpp ports)
+- Extra redacted transcripts under `docs/examples/`

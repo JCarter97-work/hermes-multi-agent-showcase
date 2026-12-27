@@ -1,0 +1,45 @@
+# Sanitized Hermes profile config (no secrets).
+# Copy into a profile folder, then set keys in that profile's .env
+# (see templates/env.example). Never put keys in this file.
+# Change model.default per bot so they do not share one Gemini daily cap.
+# See docs/per-agent-models.md.
+
+model:
+  provider: gemini
+  default: gemini-3.8-flash
+
+fallback_providers:
+  - provider: xai-oauth
+    model: grok-4.6
+    base_url: https://api.x.ai/v1
+    api_mode: codex_responses
+  - provider: llamacpp
+    model: Qwen3-Coder-30B-A3B-Instruct-Q4_K_M
+    base_url: http://127.0.0.1:18434/v1
+    api_mode: chat_completions
+
+auxiliary:
+  compression:
+    provider: gemini
+    model: gemini-3.5-flash-lite
+    fallback_chain:
+      - provider: llamacpp
+        model: Qwen3-Coder-30B-A3B-Instruct-Q4_K_M
+        base_url: http://127.0.0.1:18434/v1
+        api_mode: chat_completions
+  title_generation:
+    enabled: true
+    provider: gemini
+    model: gemini-3.5-flash-lite
+    fallback_chain:
+      - provider: llamacpp
+        model: Qwen3-Coder-30B-A3B-Instruct-Q4_K_M
+        base_url: http://127.0.0.1:18434/v1
+        api_mode: chat_completions
+  transient_retries: 0
+
+agent:
+  api_max_retries: 1
+
+fallback:
+  min_switch_reset_seconds: 0
