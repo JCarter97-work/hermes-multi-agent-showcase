@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Doc polish: soul-snippet link, JSON-repair example, tighter builder note
+
 ## 0.1.0
 
 - Six agents: Wren, Jobbsie, Bia, Ælfwyn, Pip, Comfy
