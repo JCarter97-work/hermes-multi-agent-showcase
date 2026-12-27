@@ -1,5 +1,7 @@
 # Per-agent Gemini ids (do not share one free-tier bucket)
 
+API model IDs as of Dec 2026: `grok-4.6`, `grok-4.7`. Template default in `templates/config.yaml` is `grok-4.6`. Jobbsie pins `grok-4.7`.
+
 Each Gemini **model id** has its own daily cap. Give every bot a different `model.default`. Shared template `templates/config.yaml` is only a starting point (Wren-shaped). Copy it, then change the id.
 
 | Profile | Gemini (main) | Grok (fallback 1) | Local (fallback 2) |

@@ -7,6 +7,7 @@
 - docs: add cost-optimization note to models-and-fallbacks
 - README: reasoner vs router table, sister-bot sync log, secrets callout
 - docs: explain sister-bot channel handshake
+- README: Grok IDs, real JSON/failover examples, safety table, limitations
 
 ## 0.1.0
 

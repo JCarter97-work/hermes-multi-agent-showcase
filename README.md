@@ -59,12 +59,23 @@ Lindisfarne 793 still from the Caerleon Chronicles map kit (`docs/caerleon-blend
 
 ## Routing (not only failover)
 
+API model IDs as of Dec 2026: `grok-4.6`, `grok-4.7`. Template default is `grok-4.6`. **Jobbsie** pins `grok-4.7` for multi-step job work. Ælfwyn uses `grok-4.6` for JSON/script repair. See `docs/per-agent-models.md` for the Gemini spread.
+
 | Work | Model |
 | --- | --- |
-| Multi-step tools, planning, Blender errors | **Grok 4.6 / 4.7** (`grok-4.6`, `grok-4.7`) |
-| Cheap chat, titles, compression | Gemini Flash / Flash-Lite |
+| Multi-step tools, planning, Blender errors | **Grok** (`grok-4.6` / Jobbsie `grok-4.7`) |
+| Cheap chat, titles, compression | Gemini Flash / Flash-Lite (one id per bot) |
 | Gemini 429 or quota | switch to Grok immediately |
 | Cloud down, or Pip | local Qwen at `127.0.0.1:18434` |
+
+| Agent | Gemini (main) | Grok (fallback 1) |
+| --- | --- | --- |
+| Wren | `gemini-3.8-flash` | `grok-4.6` |
+| Jobbsie | `gemini-3-flash` | **`grok-4.7` pinned** |
+| Ælfwyn | `gemini-3-pro-preview` | `grok-4.6` |
+| Bia | `gemini-2.5-flash` | `grok-4.6` |
+| Pip | unused | unused (local Qwen only) |
+| Comfy | `gemini-2.5-flash-lite` | `grok-4.6` (graph repair) |
 
 Each bot still has a chain: Gemini (spread ids) → Grok via xAI OAuth → local Qwen. Retries stay at 1 so a 429 **switches**. See `docs/models-and-fallbacks.md`.
 
@@ -78,32 +89,46 @@ Each bot still has a chain: Gemini (spread ids) → Grok via xAI OAuth → local
 | Cost | Low until the daily cap | Spend it where it earns |
 
 ## Grok in action: JSON Repair
-Reviewers often ask how these agents handle messy tool outputs.
 
-*Gemini-Flash often hallucinates field names in complex Blender JSON; Grok adheres to the schema.*
+Schema: [`templates/schemas/blender_scene.schema.json`](templates/schemas/blender_scene.schema.json). Full pair: `docs/examples/json-repair.md`.
 
-```text
-# Input: Malformed JSON from Gemini
-{ "episode_id": "demo-001", "bad_field": "oops" }
+Broken (missing `camera`, `output` as a string):
 
-# Grok (via tool_call)
-*Applying template schema...*
+```json
 {
   "episode_id": "demo-001",
   "scene_id": "demo-map-board-wide",
+  "blender_script": "public_demo_map_board.py",
+  "output": "sample-frame.png"
+}
+```
+
+Repaired (Grok, same turn after a 429 if Gemini had the cap):
+
+```json
+{
+  "episode_id": "demo-001",
+  "scene_id": "demo-map-board-wide",
+  "blender_script": "public_demo_map_board.py",
   "camera": { "name": "Cam_Wide", "lens_mm": 35 },
-  "output": { "format": "png", "relpath": "docs/assets/sample-frame.png" }
+  "output": {
+    "format": "png",
+    "relpath": "docs/assets/sample-frame.png"
+  }
 }
 ```
 
 ## Failover in action
-*Agent: Wren. Scenario: Daily cap hit.*
+
+Redacted from `docs/examples/failover-worked.md`. Same session transcript. Tool JSON already in the thread stays there.
 
 ```text
-gemini: HTTP 429  (daily cap reached)
+turn:  Ælfwyn, JSON missing camera.name
+gemini: HTTP 429  (free-tier daily cap)
 agent.api_max_retries: 1
-switch: xai-oauth grok-4.7
-grok:   [completed successfully, kept prior context]
+switch: xai-oauth grok-4.6
+grok:   same transcript, prior tool JSON kept
+result: camera.name = Cam_Wide, file written, operator not asked to retry
 ```
 
 ## Sister-bot sync (channel handshake)
@@ -120,6 +145,30 @@ grok-wren: aligned. wait for operator.
 ```
 
 See `docs/architecture.md` (Sister-Bot Alignment) and `docs/examples/sister-bot-handshake.md`.
+
+## Safety by design
+
+| Agent | Can leave the machine | Cloud |
+| --- | --- | --- |
+| Wren | drafts until a yes | Gemini / Grok / local |
+| Jobbsie | email only after a yes | Gemini / **Grok 4.7** / local |
+| Bia | **research files only**, never contacts anyone | Gemini / Grok / local |
+| Ælfwyn | local Blender + schema JSON only | Gemini / Grok / local |
+| Pip | files only | **local Qwen only** |
+| Comfy | local ComfyUI only | Gemini / Grok for graph repair |
+
+Hop limit: one teammate unless the operator asked for a fan-out. `api_max_retries: 1` so a 429 **switches** instead of looping. `scripts/doctor.py` scans for secret-like strings. The sister-bot channel is operator-controlled and never committed. Full table: `docs/guardrails.md`.
+
+## Observed desk notes (fill from real runs)
+
+Placeholders until you paste numbers from an actual schema-repair turn. Context is kept on a 429 switch.
+
+| | Gemini Flash | Grok (`grok-4.6` / `grok-4.7`) |
+| --- | --- | --- |
+| Schema pass (Blender JSON) | _TBD_ | _TBD_ |
+| Avg latency (desk, not lab) | _TBD_ | _TBD_ |
+| Tokens / cost | cheap until cap | spend on the hard turn |
+| 429 | switch now | same transcript, tools kept |
 
 ## What this repo contains
 
@@ -173,10 +222,18 @@ Mock a Gemini-style 429 (does not call Grok by itself):
 python scripts/simulate_429.py --fail 1 --port 8765
 ```
 
+A short terminal GIF of that script triggering a context-preserving handover can live at `docs/assets/simulate-429.gif` when you record one. Lindisfarne still stays in the README.
+
+## Limitations
+
+- Local Qwen 30B is slow and weak on long tools. Practical context is about 8k–16k on this box.
+- Sister-bot sync is optional. The pipe is never in git.
+- This repo is a template, not a running hosted service.
+
 ## Credits
 
 Built on [Nous Research Hermes Agent](https://github.com/NousResearch/hermes-agent). Grok via xAI. Local Qwen via llama.cpp.
 
-## Licence
+## License
 
 MIT. See `LICENSE`.
