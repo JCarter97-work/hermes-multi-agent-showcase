@@ -50,3 +50,7 @@ Suggested Gemini spread (adjust to ids your account lists):
 ## Local Qwen 30B (Pip path)
 
 `Qwen3-Coder-30B-A3B-Instruct-Q4_K_M` on llama.cpp at `127.0.0.1:18434`. On a 16GB RAM box expect roughly 5–15 tok/s, practical context 8k–16k, weak long tool chains. Free. Slow. Last line, or Pip always. Do not run it while Comfy is using the GPU.
+
+## Cost note
+
+Local-first for daily execution, Grok for reasoning anchors. On this desk that keeps most turns off frontier APIs. Treat the ~70% spend drop vs a pure-cloud setup as a rule of thumb, not a lab benchmark.

@@ -36,6 +36,14 @@ flowchart LR
 - Sync and updates: via your personal communication channel
 - Grok counterparts: each Hermes agent posts a short handover so its Grok sister-bot stays aligned
 
+### Sister-Bot Alignment (Global State Sync)
+
+To keep Grok’s high-reasoning engine aligned with each agent's execution state, every agent performs a sync handshake:
+
+1. **Local Execution:** The agent (e.g. Jobbsie) completes a task on the local desk.
+2. **Channel Relay:** The agent posts a structured summary to your personal communication channel.
+3. **State Alignment:** The Grok sister-bot counterpart monitors this stream to update its internal context. When Grok is later triggered for JSON repair or planning, it already has the agent's latest execution state.
+
 Redacted example: [`docs/examples/handoff-transcript.md`](examples/handoff-transcript.md). JSON repair example: [`docs/examples/json-repair.md`](examples/json-repair.md).
 
 ## Tooling (typical)
