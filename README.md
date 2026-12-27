@@ -108,6 +108,10 @@ grok:   [completed successfully, kept prior context]
 
 ## Sister-bot sync (channel handshake)
 
+Each Hermes agent has a matching Grok sister-bot. They share a simple **state-sync pipe**: a personal channel the operator already uses (shared chat or a local file). Hermes posts a short status handover. The Grok sister-bot reads it so the next planning or JSON-repair turn is not starting cold.
+
+Optional. Operator-controlled. Never committed to git.
+
 ```text
 jobbsie  → channel: task=tracker-check status=ok stale_rows=1 send=no
 grok-jobbsie: scratchpad updated. next Grok turn already has that row.
@@ -115,7 +119,7 @@ wren     → channel: wiring ok. no email.
 grok-wren: aligned. wait for operator.
 ```
 
-See `docs/architecture.md` (Sister-Bot Alignment).
+See `docs/architecture.md` (Sister-Bot Alignment) and `docs/examples/sister-bot-handshake.md`.
 
 ## What this repo contains
 

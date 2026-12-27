@@ -6,6 +6,7 @@
 - Architecture: add sync via personal channel and Grok sister-bot context alignment
 - docs: add cost-optimization note to models-and-fallbacks
 - README: reasoner vs router table, sister-bot sync log, secrets callout
+- docs: explain sister-bot channel handshake
 
 ## 0.1.0
 

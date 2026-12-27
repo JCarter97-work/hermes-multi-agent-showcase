@@ -44,7 +44,9 @@ To keep Grok’s high-reasoning engine aligned with each agent's execution state
 2. **Channel Relay:** The agent posts a structured summary to your personal communication channel.
 3. **State Alignment:** The Grok sister-bot counterpart monitors this stream to update its internal context. When Grok is later triggered for JSON repair or planning, it already has the agent's latest execution state.
 
-Redacted example: [`docs/examples/handoff-transcript.md`](examples/handoff-transcript.md). JSON repair example: [`docs/examples/json-repair.md`](examples/json-repair.md).
+The pipe is operator-controlled (a local file, Discord, or whatever they already use). It is never committed to git. Optional. Only there so the Grok side stays in sync.
+
+Redacted example: [`docs/examples/handoff-transcript.md`](examples/handoff-transcript.md). JSON repair: [`docs/examples/json-repair.md`](examples/json-repair.md). Handshake: [`docs/examples/sister-bot-handshake.md`](examples/sister-bot-handshake.md).
 
 ## Tooling (typical)
 
