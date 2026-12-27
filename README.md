@@ -15,7 +15,7 @@ This is a template of a live install. Secrets, personal files, and out-of-scope 
 
 Running autonomous agents in production breaks down in two ways: cheap models hallucinate complex tool schemas, and single-provider setups stall when hitting daily rate limits (HTTP 429).
 
-I built this six-agent desk to solve both problems without burning frontier tokens on routine tasks. *Grok acts as the deliberate reasoning anchor*—handling multi-step planning, strict JSON schema repair, and live 429 failovers with full context preservation—while Gemini Flash handles high-volume daily tasks and a local Qwen 30B model guarantees offline continuity.
+I built this six-agent desk to solve both problems without burning frontier tokens on routine tasks. *Grok acts as the deliberate reasoning anchor*—handling multi-step planning, strict JSON schema repair, and live 429 failovers with full context preservation. Gemini Flash handles routine daily tasks, and a local Qwen 30B model guarantees offline continuity.
 
 Proof of work on this desk: Ælfwyn's **Caerleon Chronicles** Blender path. Grok repairs episode JSON against `templates/schemas/blender_scene.schema.json`. The Lindisfarne 793 still below is a real render from that kit, not a stock image.
 
@@ -136,7 +136,7 @@ python scripts/setup.py
 
 Then copy `templates/env.example` to each profile `.env` **locally**. Never commit `.env`. Enable Hermes Bot Mode. The first chat with each bot creates that session.
 
-See `docs/first-30-minutes.md` for one test prompt per agent, and `docs/per-agent-models.md` so six bots do not share one Gemini daily cap. Handoff example: `docs/examples/handoff-transcript.md`. A Gemini to Grok turn that finished: `docs/examples/failover-worked.md`.
+See `docs/first-30-minutes.md` for one test prompt per agent, `docs/per-agent-models.md` for routing, and `docs/examples/soul-snippet.md` for the minimal `SOUL.md` template. Handoff example: `docs/examples/handoff-transcript.md`. A Gemini to Grok turn that finished: `docs/examples/failover-worked.md`.
 
 Runtime scripts are **Python 3.10+ stdlib only**. `pytest` / PyYAML are for CI.
 

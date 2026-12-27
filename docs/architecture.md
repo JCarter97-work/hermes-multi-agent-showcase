@@ -34,7 +34,7 @@ flowchart LR
 - Ælfwyn runs **ready-made** Blender scripts. She does not invent a whole production stack in one shot.
 - Pip never uses cloud models. If a job needs the internet, she stops.
 
-Redacted example: [`docs/examples/handoff-transcript.md`](examples/handoff-transcript.md).
+Redacted example: [`docs/examples/handoff-transcript.md`](examples/handoff-transcript.md). JSON repair example: [`docs/examples/json-repair.md`](examples/json-repair.md).
 
 ## Tooling (typical)
 
