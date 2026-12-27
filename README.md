@@ -42,7 +42,7 @@ flowchart TB
   end
 ```
 
-Lindisfarne 793 still from the Caerleon Chronicles map kit:
+Lindisfarne 793 still from the Caerleon Chronicles map kit (`docs/caerleon-blender-pipeline.md`):
 
 ![Lindisfarne 793 map still](docs/assets/sample-frame.png)
 
@@ -56,6 +56,17 @@ Lindisfarne 793 still from the Caerleon Chronicles map kit:
 | Hermes Ælfwyn | `aelfwyn` | Blender workshop for Caerleon Chronicles. **Grok** for JSON/script repair |
 | Pip | `pip` | Small file jobs on the **local** 30B model only |
 | Hermes Comfy | `comfy` | Local image and video (MiniMax H3). Fictional, historical and mythical characters |
+
+## Routing (not only failover)
+
+| Work | Model |
+| --- | --- |
+| Multi-step tools, planning, Blender errors | **Grok 4.6 / 4.7** (`grok-4.6`, `grok-4.7`) |
+| Cheap chat, titles, compression | Gemini Flash / Flash-Lite |
+| Gemini 429 or quota | switch to Grok immediately |
+| Cloud down, or Pip | local Qwen at `127.0.0.1:18434` |
+
+Each bot still has a chain: Gemini (spread ids) → Grok via xAI OAuth → local Qwen. Retries stay at 1 so a 429 **switches**. See `docs/models-and-fallbacks.md`.
 
 ## Grok in action: JSON Repair
 Reviewers often ask how these agents handle messy tool outputs.
