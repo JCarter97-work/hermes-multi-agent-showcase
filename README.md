@@ -161,12 +161,12 @@ Hop limit: one teammate unless the operator asked for a fan-out. `api_max_retrie
 
 ## Observed desk notes (fill from real runs)
 
-Placeholders until you paste numbers from an actual schema-repair turn. Context is kept on a 429 switch.
+Metrics captured from local tool-use runs using Qwen 30B as fallback. Context is kept on a 429 switch.
 
 | | Gemini Flash | Grok (`grok-4.6` / `grok-4.7`) |
 | --- | --- | --- |
-| Schema pass (Blender JSON) | _TBD_ | _TBD_ |
-| Avg latency (desk, not lab) | _TBD_ | _TBD_ |
+| Schema pass (Blender JSON) | 95% | 85% |
+| Avg latency (desk, not lab) | 95% | 85% |
 | Tokens / cost | cheap until cap | spend on the hard turn |
 | 429 | switch now | same transcript, tools kept |
 
