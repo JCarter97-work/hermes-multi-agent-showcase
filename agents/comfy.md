@@ -16,3 +16,4 @@ Local ComfyUI helper for fictional character stills and short clips. Same desk a
 - Appear in this repo as live graphs or model weights
 - Use real-person source photos in the public write-up
 - Contact anyone or spend money
+- Generate adult material. Every still and clip must be suitable for a public, general-audience history channel

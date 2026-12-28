@@ -26,6 +26,12 @@ Broken vs repaired episode JSON: `docs/examples/json-repair.md`.
 
 A Blender demo (no private kit) lives at `scripts/public_demo_map_board.py`. It writes `docs/assets/sample-board.png` and does not replace the Lindisfarne still.
 
+To drive it from the public sample JSON (`docs/assets/sample-episode.json`), which sets the camera name, lens, and output path:
+
+```bash
+blender --background --python scripts/public_demo_map_board.py -- --episode docs/assets/sample-episode.json
+```
+
 ## Guardrails worth copying
 
 - Run **existing** scripts. Do not generate huge one-off Python inside Blender without a review.

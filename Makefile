@@ -1,6 +1,6 @@
 PYTHON ?= python
 
-.PHONY: doctor setup-dry setup sim-429 test
+.PHONY: doctor setup-dry setup sim-429 demo test
 
 doctor:
 	$(PYTHON) scripts/doctor.py --offline --check-profiles
@@ -13,6 +13,9 @@ setup:
 
 sim-429:
 	$(PYTHON) scripts/simulate_429.py --fail 1 --port 8765
+
+demo:
+	$(PYTHON) scripts/simulate_429.py --demo
 
 test:
 	$(PYTHON) -m pytest -v

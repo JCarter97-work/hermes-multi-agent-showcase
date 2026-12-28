@@ -1,13 +1,73 @@
 """Sanitized public demo board for the Hermes showcase.
 
 Not the private scene kit. No place names, no year, no real coastline.
+
+Run with the defaults:
+
+  blender --background --python scripts/public_demo_map_board.py
+
+Or read camera and output settings from a scene JSON such as the public sample:
+
+  blender --background --python scripts/public_demo_map_board.py -- \
+      --episode docs/assets/sample-episode.json
+
+With --episode, camera.name names the camera object, camera.lens_mm sets the
+lens, and output.relpath (relative to the repo root) sets where the PNG goes.
+Without --episode the script behaves as before and writes docs/assets/sample-board.png.
 """
+import argparse
+import json
+import sys
 from pathlib import Path
 
 import bpy
 import math
 
-OUT = Path(__file__).resolve().parents[1] / "docs" / "assets" / "sample-board.png"
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs" / "assets" / "sample-board.png"
+
+
+def parse_args(argv=None):
+    argv = list(sys.argv if argv is None else argv)
+    # Blender puts script args after a "--" separator.
+    argv = argv[argv.index("--") + 1 :] if "--" in argv else []
+    p = argparse.ArgumentParser(description="Public demo map board")
+    p.add_argument(
+        "--episode",
+        type=Path,
+        default=None,
+        help="scene JSON to read camera/output from, e.g. docs/assets/sample-episode.json",
+    )
+    return p.parse_args(argv)
+
+
+def load_episode(path):
+    """Read the fields this demo uses. Raises ValueError on a bad file."""
+    path = Path(path)
+    if not path.is_absolute():
+        path = (Path.cwd() / path).resolve()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: top level must be an object")
+    camera = data.get("camera")
+    output = data.get("output")
+    if not isinstance(camera, dict) or not isinstance(output, dict):
+        raise ValueError(f"{path}: needs object fields 'camera' and 'output'")
+    lens = camera.get("lens_mm", 35)
+    if not isinstance(lens, (int, float)) or not 14 <= lens <= 200:
+        raise ValueError(f"{path}: camera.lens_mm must be a number from 14 to 200")
+    relpath = output.get("relpath")
+    if not isinstance(relpath, str) or not relpath.strip():
+        raise ValueError(f"{path}: output.relpath must be a non-empty string")
+    out = Path(relpath)
+    if out.is_absolute() or ".." in out.parts:
+        raise ValueError(f"{path}: output.relpath must stay inside the repo")
+    return {
+        "episode_id": data.get("episode_id", ""),
+        "camera_name": str(camera.get("name") or "Cam_Wide"),
+        "lens_mm": float(lens),
+        "out": ROOT / out,
+    }
 
 
 def mat(name, colour, roughness=0.72, specular=0.08):
@@ -106,6 +166,19 @@ def add_label(text, location, size, material, rot_x):
 
 
 def main():
+    args = parse_args()
+    episode = None
+    if args.episode is not None:
+        try:
+            episode = load_episode(args.episode)
+        except (OSError, ValueError) as e:
+            print("EPISODE ERROR", e)
+            sys.exit(1)
+        print("EPISODE", args.episode, episode["episode_id"])
+    out_path = episode["out"] if episode else OUT
+    cam_name = episode["camera_name"] if episode else "Cam_Wide"
+    lens_mm = episode["lens_mm"] if episode else 35
+
     clear_scene()
     scene = bpy.context.scene
 
@@ -130,9 +203,9 @@ def main():
     mound("Hill_B", (-0.52, -0.28, 0.13), (0.48, 0.38, 0.18), hill_m)
     add_label("SANITIZED DEMO", (0.0, -1.55, 0.14), 0.22, ink, 0.0)
 
-    cam_data = bpy.data.cameras.new("Cam_Wide")
-    cam_data.lens = 35
-    cam = bpy.data.objects.new("Cam_Wide", cam_data)
+    cam_data = bpy.data.cameras.new(cam_name)
+    cam_data.lens = lens_mm
+    cam = bpy.data.objects.new(cam_name, cam_data)
     cam.location = (0.0, -6.4, 4.6)
     cam.rotation_euler = (math.radians(52), 0.0, 0.0)
     bpy.context.collection.objects.link(cam)
@@ -167,15 +240,15 @@ def main():
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     scene.render.image_settings.compression = 80
-    scene.render.filepath = str(OUT)
+    scene.render.filepath = str(out_path)
     scene.render.film_transparent = False
 
     if hasattr(scene, "eevee"):
         scene.eevee.taa_render_samples = 32
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.render.render(write_still=True)
-    print("WROTE", OUT)
+    print("WROTE", out_path)
 
 
 if __name__ == "__main__":

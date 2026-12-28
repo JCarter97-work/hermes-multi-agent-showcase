@@ -1,5 +1,5 @@
 {
-  "episode_id": "demo-001",
+  "episode_id": "ep-001",
   "scene_id": "demo-map-board-wide",
   "blender_script": "public_demo_map_board.py",
   "camera": {
@@ -8,7 +8,7 @@
   },
   "output": {
     "format": "png",
-    "relpath": "docs/assets/sample-frame.png"
+    "relpath": "docs/assets/sample-board.png"
   },
   "notes": "Sanitized public demo board. No place names, no year, not a live episode. Not from the private scene kit."
 }
