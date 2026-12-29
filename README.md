@@ -7,9 +7,20 @@
 
 A template of a **six-agent Hermes** desk. **Grok is the high-reasoning engine** for long tool chains. Gemini handles cheap daily work. Local Qwen 30B is the offline last line.
 
+![Offline demo showing six Hermes agents, a handoff and model failover](docs/demo.gif)
+
+*Simulated offline walkthrough. Agent model settings are read from this repo, the handoff replays a written example, and the failover uses local mock servers instead of live models.*
+
 This is a template of a live install. Secrets, personal files, and out-of-scope agents are not in this repo. Live `SOUL.md`, skills, memory, and personal notes stay on the machine and are created locally by the operator.
 
 **Why this matters:** most agents die on a 429. This desk keeps going. Hard jobs (planning, Blender JSON repair, multi-step job work) are routed to **Grok on purpose**, not only when Gemini fails.
+
+## How this project uses Grok
+
+- [`templates/config.yaml`](templates/config.yaml) configures xAI Grok through `xai-oauth` at `https://api.x.ai/v1` as the first fallback when Gemini hits a rate limit. Local Qwen is the second fallback.
+- [`scripts/setup.py`](scripts/setup.py) sets that Grok fallback to `grok-4.7` for Jobbsie and `grok-4.6` for Wren, Bia, Ælfwyn and Comfy. Pip uses only local Qwen.
+- The [routing docs](docs/models-and-fallbacks.md) also describe using Grok directly for harder tasks, such as Jobbsie's multi-step tool use and Ælfwyn's Blender JSON repair.
+- [`scripts/simulate_429.py`](scripts/simulate_429.py) demonstrates the switch with mock local servers and checks that the conversation and earlier tool results are preserved. The offline demo does not call xAI.
 
 ## Builder Note: Why Grok Anchor-Routing?
 
@@ -215,7 +226,20 @@ Then copy `templates/env.example` to each profile `.env` **locally**. Never comm
 
 See `docs/first-30-minutes.md` for one test prompt per agent, `docs/per-agent-models.md` for routing, and `docs/examples/soul-snippet.md` for the minimal `SOUL.md` template. Handoff example: `docs/examples/handoff-transcript.md`. A Gemini to Grok turn that finished: `docs/examples/failover-worked.md`.
 
-Runtime scripts are **Python 3.10+ stdlib only**. `pytest` / PyYAML are for CI.
+Runtime scripts are **Python 3.10+ stdlib only**. `pytest` and PyYAML are for CI; Pillow is only needed to regenerate the GIF.
+
+Run the offline walkthrough shown at the top of this README:
+
+```bash
+python scripts/demo.py
+```
+
+To regenerate the GIF after changing the agent templates or examples:
+
+```bash
+python -m pip install pillow
+python scripts/demo.py --gif docs/demo.gif
+```
 
 See a 429 switch to a mock fallback with the transcript kept (offline, exits by itself):
 

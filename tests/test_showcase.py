@@ -276,3 +276,16 @@ def test_map_board_reads_sample_episode():
     args = ns["parse_args"](["blender", "--python", "x.py", "--", "--episode", "docs/assets/sample-episode.json"])
     assert args.episode == Path("docs/assets/sample-episode.json")
     assert ns["parse_args"](["blender", "--python", "x.py"]).episode is None
+
+
+def test_offline_walkthrough(capsys, monkeypatch):
+    import demo
+
+    monkeypatch.setattr(sys, "argv", ["demo.py"])
+    demo.main()
+    out = capsys.readouterr().out
+    for name in ("Hermes Wren Calder", "Hermes Jobbsie", "Hermes Bia",
+                 "Hermes Ælfwyn", "Pip", "Hermes Comfy"):
+        assert name in out
+    assert "jobbsie -> wren" in out
+    assert "failover ok, context preserved" in out

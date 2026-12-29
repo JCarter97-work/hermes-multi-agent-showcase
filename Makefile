@@ -1,6 +1,6 @@
 PYTHON ?= python
 
-.PHONY: doctor setup-dry setup sim-429 demo test
+.PHONY: doctor setup-dry setup sim-429 demo demo-gif test
 
 doctor:
 	$(PYTHON) scripts/doctor.py --offline --check-profiles
@@ -20,3 +20,5 @@ demo:
 test:
 	$(PYTHON) -m pytest -v
 
+demo-gif:
+	$(PYTHON) scripts/demo.py --gif docs/demo.gif
