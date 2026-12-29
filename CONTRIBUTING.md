@@ -17,7 +17,7 @@ See `SECURITY.md`.
 
 Low-effort PRs that help:
 
-- Extra public role cards under `agents/` (same shape as Wren / Comfy)
+- Clearer wording on the six existing role cards under `agents/` (do not add new agents; the public desk stays at six)
 - More JSON schemas under `templates/schemas/`
 - Local-model notes (Qwen context size, other llama.cpp ports)
 - Extra redacted transcripts under `docs/examples/`

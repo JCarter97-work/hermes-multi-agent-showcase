@@ -6,7 +6,7 @@ Reconstructed from a real desk turn. No keys, no personal data, no other bots.
 
 ```
 operator: say hi in one line
-desk:    main = gemini-3.8-flash
+desk:    main = gemini-2.5-flash
 gemini:  HTTP 429  (free-tier daily cap)
 switch:  fallback_providers[0] = xai-oauth grok-4.6
 grok:    "Hi. Ready when you are."
